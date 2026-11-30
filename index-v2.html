@@ -831,6 +831,14 @@ html.menu-open{overflow:hidden}
 .cta,.menu-line,.fv-gold-button{font-family:var(--serif)}
 @media(max-width:819px){.offer-note-breaks{font-size:clamp(11px,calc(3.05vw + 1px),15px)}}
 
+
+/* Desktop HTML CTA; mobile designed image */
+.fv-banner-pc{display:none}
+@media(min-width:820px){
+ .fv-banner-sp{display:none}
+ .fv-banner-pc{display:flex;margin:20px 24px 16px;font-family:var(--serif)}
+ .fv-banner-entry{padding-top:1px}
+}
 </style>
 </head>
 <!-- ============================================================
@@ -857,7 +865,8 @@ html.menu-open{overflow:hidden}
   </a>
 
 <div class="fv-banner-entry">
- <a class="fv-banner-link" href="https://line.me/R/ti/p/%40962awgxb"><img src="images/line-gold-banner.webp" width="2172" height="732" alt="LINEで無料セミナーを受け取る" decoding="async"></a>
+ <a class="fv-banner-link fv-banner-sp" href="https://line.me/R/ti/p/%40962awgxb"><img src="images/line-gold-banner.webp" width="2172" height="732" alt="LINEで無料セミナーを受け取る" decoding="async"></a>
+ <a class="fv-gold-button fv-banner-pc" href="https://line.me/R/ti/p/%40962awgxb"><span class="line-bubble" aria-hidden="true">LINE</span><span>LINEで無料セミナーを受け取る</span><span aria-hidden="true">›</span></a>
  <p class="fv-entry-note">費用は一切かかりません<span>／いつでもブロック可能です</span></p>
 </div>
 
