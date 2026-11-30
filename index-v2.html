@@ -820,6 +820,17 @@ html.menu-open{overflow:hidden}
  .cta-note-breaks .sp-note-break{display:block}
 }
 
+
+/* Image-based registration banner and refinements */
+.fv-banner-entry{max-width:760px;margin:0 auto;padding:0 0 18px;background:#170d2b}
+.fv-banner-link{display:block}
+.fv-banner-link img{display:block;width:100%;height:auto}
+.fv-banner-link:focus-visible{outline:3px solid #e4bd69;outline-offset:-3px}
+.fv-banner-entry .fv-entry-note{margin:4px 8px 0}
+.line-exclusive-label{display:inline-block;margin-top:6px;padding:3px 12px;border:1px solid #c5a15c;border-radius:5px;background:linear-gradient(110deg,#fbefd2,#f2e0b4);color:#56326d;font-family:var(--serif);font-weight:700;letter-spacing:.06em;line-height:1.7}
+.cta,.menu-line,.fv-gold-button{font-family:var(--serif)}
+@media(max-width:819px){.offer-note-breaks{font-size:clamp(11px,calc(3.05vw + 1px),15px)}}
+
 </style>
 </head>
 <!-- ============================================================
@@ -835,20 +846,18 @@ html.menu-open{overflow:hidden}
 <!-- FVは2026-11-30修正版。旧版用画像は上書きせず保持。
      画像内の文字は検索エンジンに読まれないため、同じ内容を下の h1 に持たせている（画面上は非表示） -->
 <section class="fv" id="top">
-  <h1 class="sr-only">もう、がんばらなくていい。才能・使命・飛躍のタイミング。全部あなたが持ってきた星が知らせてくれます。あなたの運命をお伝えする無料動画セミナー</h1>
+  <h1 class="sr-only">もう、がんばらなくていい。才能・使命・飛躍のタイミング。全部あなたが持ってきた星が知らせてくれます。あなたの運命をお伝えする無料動画セミナー。参加費0円</h1>
 
   <a class="fv-img" href="https://line.me/R/ti/p/%40962awgxb" aria-label="LINEで無料動画を受け取る">
     <picture>
       <!-- 900px以上ではPC用の横長FV、それ未満ではスマホ用の縦長FVが表示される -->
-      <source media="(min-width: 900px)" srcset="images/fv-20261130-pc.webp">
-      <img src="images/fv-20261130-sp.webp" alt="" fetchpriority="high" decoding="async">
+      <source media="(min-width: 900px)" srcset="images/fv-free-pc.webp">
+      <img src="images/fv-free-sp.webp" alt="" fetchpriority="high" decoding="async">
     </picture>
   </a>
 
-<div class="fv-entry" aria-label="無料動画セミナーへのご登録">
- <div class="fv-entry-sky" aria-hidden="true">✧</div>
- <div class="fv-free"><span>参加費</span><strong>0<small>円</small></strong></div>
- <a class="fv-gold-button" href="https://line.me/R/ti/p/%40962awgxb"><span class="line-bubble" aria-hidden="true">LINE</span><span>LINEで無料セミナーを受け取る</span><span aria-hidden="true">›</span></a>
+<div class="fv-banner-entry">
+ <a class="fv-banner-link" href="https://line.me/R/ti/p/%40962awgxb"><img src="images/line-gold-banner.webp" width="2172" height="732" alt="LINEで無料セミナーを受け取る" decoding="async"></a>
  <p class="fv-entry-note">費用は一切かかりません<span>／いつでもブロック可能です</span></p>
 </div>
 
@@ -862,7 +871,7 @@ html.menu-open{overflow:hidden}
         <li><span class="ic">1</span><span><b>特典1</b>／しあわせ超開運メソッド プレミアム動画セミナー<br>47分・スマホ視聴可<br>登録直後にお届け</span></li>
         <li><span class="ic">2</span><span><b>特典2</b>／星が知らせる、あなたの魂の色（魂の色診断）<br>登録翌日にLINEでご案内</span></li>
         <li><span class="ic">3</span><span><b>特典3</b>／あなたの願いが叶う！願望実現までのロードマップ<br>動画視聴・課題提出後にLINEでお届け</span></li>
-        <li><span class="ic">4</span><span><b>特典4</b>／目にするだけで開運！あなたの理想の未来の扉が開く開運画像<br>公式LINE登録者限定</span></li>
+        <li><span class="ic">4</span><span><b>特典4</b>／目にするだけで開運！あなたの理想の未来の扉が開く開運画像<br><span class="line-exclusive-label">公式LINE登録者限定</span></span></li>
       </ul>
 
       <!-- 公式LINEの友だち追加へ -->
