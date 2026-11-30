@@ -909,6 +909,26 @@ html.menu-open{overflow:hidden}
 
 /* Center reassurance text beneath the LINE registration button */
 .fv-banner-entry .fv-entry-note{text-align:center}
+
+/* Rich seminar summary and restrained emphasis */
+.offer-rich{padding:28px 22px 25px;background:radial-gradient(ellipse at 100% 0,#eee1f4,transparent 48%),linear-gradient(145deg,#fffefa,#faf5fc);border:1px solid #d9be83;border-radius:22px;box-shadow:0 18px 42px -18px #11061d88}
+.offer-rich::before{content:"";position:absolute;inset:8px;border:1px solid #c5a66044;border-radius:16px;pointer-events:none}
+.offer-ornament{display:flex;align-items:center;justify-content:center;gap:18px;color:#b18a36;font-size:20px;line-height:1;margin:0 0 16px}
+.offer-ornament::before,.offer-ornament::after{content:"";height:1px;width:45px;background:linear-gradient(90deg,transparent,#c8a65e,transparent)}
+.offer-rich h2::after{content:"";display:block;width:110px;height:1px;background:linear-gradient(90deg,transparent,#be984a,transparent);margin:18px auto}
+.offer-rich .offer-list{margin:22px 0 14px}
+.offer-rich .offer-list li{padding:16px 10px;gap:10px;border-bottom:1px solid #d9c6e3;line-height:1.9}
+.offer-rich .offer-list li:nth-child(odd){background:#f0e5f34d;border-radius:10px}
+.offer-rich .offer-list li:last-child{border-bottom:0}
+.offer-rich .offer-list .ic{background:linear-gradient(145deg,#89659b,#523368);border:1px solid #d4b36b;width:25px;height:25px;flex-basis:25px;box-shadow:0 0 0 3px #d5bb7922;margin-top:3px}
+.offer-rich .offer-list b{color:#62416f}
+.key-emphasis{font-weight:800;color:inherit;text-decoration:none;background-image:linear-gradient(90deg,#d6b26a99,#cc9ed28c);background-repeat:no-repeat;background-position:0 92%;background-size:100% .28em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.story .sblock strong.key-emphasis{background-image:linear-gradient(90deg,#dec38288,#d2aad888);background-position:0 92%;background-size:100% .28em;background-repeat:no-repeat}
+.key-emphasis.emphasis-ready{background-size:0 .28em;transition:background-size 1s cubic-bezier(.22,.61,.36,1)}
+.key-emphasis.emphasis-ready.emphasis-visible{background-size:100% .28em}
+@media(max-width:819px){.offer-rich{padding:24px 16px}.offer-rich .offer-list li{padding:14px 6px;font-size:15px}.offer-rich .offer-list .ic{flex-basis:23px;width:23px;height:23px}}
+@media(prefers-reduced-motion:reduce){.key-emphasis.emphasis-ready{background-size:100% .28em;transition:none}}
+
 </style>
 </head>
 <!-- ============================================================
@@ -941,23 +961,18 @@ html.menu-open{overflow:hidden}
 
   <div class="wrap fv-inner">
 
-    <div class="offer">
+    <div class="offer offer-rich"><div class="offer-ornament" aria-hidden="true"><span>✧</span><span>✦</span><span>✧</span></div>
       <h2>しあわせ超開運メソッド<br><span class="free">無料動画セミナー</span></h2>
       <p class="offer-note offer-note-breaks"><span class="sp-offer-line">ご登録いただいた<b>その場で</b>、47分の動画が</span><span class="sp-offer-line">届きます。<br class="pc-offer-break"><b>翌日</b>に「魂の色診断」をLINEで</span><span class="sp-offer-line">ご案内します。</span></p>
 
       <ul class="offer-list">
-        <li><span class="ic">1</span><span><b>特典1</b>／しあわせ超開運メソッド プレミアム動画セミナー<br>47分・スマホ視聴可<br>登録直後にお届け</span></li>
-        <li><span class="ic">2</span><span><b>特典2</b>／星が知らせる、あなたの魂の色（魂の色診断）<br>登録翌日にLINEでご案内</span></li>
-        <li><span class="ic">3</span><span><b>特典3</b>／あなたの願いが叶う！願望実現までのロードマップ<br>動画視聴・課題提出後にLINEでお届け</span></li>
-        <li><span class="ic">4</span><span><b>特典4</b>／目にするだけで開運！あなたの理想の未来の扉が開く開運画像<br><span class="line-exclusive-label">公式LINE登録者限定</span></span></li>
+        <li><span class="ic">1</span><span><b>特典1</b>／しあわせ超開運メソッド<br><strong class="key-emphasis">プレミアム動画</strong>セミナー<br>47分・スマホ視聴可<br>登録直後にお届け</span></li>
+        <li><span class="ic">2</span><span><b>特典2</b>／星が知らせる、あなたの魂の色（<strong class="key-emphasis">魂の色診断</strong>）<br>登録翌日にLINEでご案内</span></li>
+        <li><span class="ic">3</span><span><b>特典3</b>／あなたの願いが叶う！<strong class="key-emphasis">願望実現</strong>までの<strong class="key-emphasis">ロードマップ</strong><br>動画視聴・課題提出後にLINEでお届け</span></li>
+        <li><span class="ic">4</span><span><b>特典4</b>／目にするだけで開運！あなたの理想の未来の扉が開く<strong class="key-emphasis">開運画像</strong><br><span class="line-exclusive-label">公式LINE登録者限定</span></span></li>
       </ul>
 
-      <!-- 公式LINEの友だち追加へ -->
-      <a class="cta" href="https://line.me/R/ti/p/%40962awgxb">
-        <span class="sm">＼ まずは公式LINEに登録 ／</span>
-        LINEで無料動画を受け取る
-      </a>
-      <p class="cta-note cta-note-breaks">※ 費用は一切かかりません<span class="pc-note-slash">／</span><span class="sp-note-period">。</span><br class="sp-note-break"><b>いつでもブロック</b>できます<span class="sp-note-period">。</span></p>
+<p class="cta-note cta-note-breaks">※ 費用は一切かかりません<span class="pc-note-slash">／</span><span class="sp-note-period">。</span><br class="sp-note-break"><b>いつでもブロック</b>できます<span class="sp-note-period">。</span></p>
     </div>
 
     <p class="scroll-cue">Scroll<span></span></p>
@@ -977,9 +992,9 @@ html.menu-open{overflow:hidden}
     <p class="problem-close rv">
       ひとつでも当てはまったなら、<br>
       それは能力の問題ではなく<br>
-      <mark>「あなたの設計図を知らないまま走っている」</mark>だけかもしれません。<br><br>
+      <mark class="key-emphasis">「あなたの設計図を知らないまま走っている」</mark>だけかもしれません。<br><br>
       逆に言えば——設計図を知ったその日から、<br>
-      同じ努力が<mark>「実る努力」</mark>に変わり始めます。
+      同じ努力が<mark class="key-emphasis">「実る努力」</mark>に変わり始めます。
     </p>
   </div>
 </section>
@@ -994,14 +1009,14 @@ html.menu-open{overflow:hidden}
     <div class="sblock rv">
       <span class="num">01</span>
       <h3>先の見えない時代に、<br>頼れるのは「自分の軸」だけ</h3>
-      <p>時代がどう変わっても、どんな困難が訪れても、揺らがないものがあります。それは<strong>自分自身の設計図を知っている</strong>ということ。</p>
+      <p>時代がどう変わっても、どんな困難が訪れても、揺らがないものがあります。それは<strong class="key-emphasis">自分自身の設計図を知っている</strong>ということ。</p>
       <p>夢や情熱だけでは、道は拓けません。自分に何が備わっていて、どこへ向かうべきなのか。その地図を持っているかどうかで、同じ努力の結果はまったく変わってきます。</p>
     </div>
 
     <div class="sblock rv">
       <span class="num">02</span>
       <h3>星は、あなたが生まれた瞬間の<br>すべてを記録している</h3>
-      <p>生まれた日、時間、場所。その瞬間の空の配置は、二度と同じものが訪れません。だからこそそこには、<strong>あなただけの情報</strong>が刻まれています。</p>
+      <p>生まれた日、時間、場所。その瞬間の空の配置は、二度と同じものが訪れません。だからこそそこには、<strong class="key-emphasis">あなただけの情報</strong>が刻まれています。</p>
       <ul class="qlist">
         <li>あなたの魂の特性は？</li>
         <li>あなたに与えられた才能と使命は？</li>
@@ -1012,7 +1027,7 @@ html.menu-open{overflow:hidden}
     <div class="sblock rv">
       <span class="num">03</span>
       <h3>知ったあとに、<br>「どう動くか」までをお伝えします</h3>
-      <p>設計図を読み解くだけでは、人生は変わりません。大切なのは、<strong>読み解いた先の一歩</strong>です。</p>
+      <p>設計図を読み解くだけでは、人生は変わりません。大切なのは、<strong class="key-emphasis">読み解いた先の一歩</strong>です。</p>
       <p>しあわせ超開運メソッドを、47分のプレミアム動画セミナーでお届けします。</p>
       <p>動画を見ながら、心に残ったことや、これから取り組んでみたいことを振り返ってみてください。</p>
     </div>
@@ -1252,6 +1267,14 @@ html.menu-open{overflow:hidden}
  panel.addEventListener('click',function(e){if(e.target===panel){const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeMenu();}});
  panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
  panel.addEventListener('close',function(){trigger.setAttribute('aria-expanded','false');document.documentElement.classList.remove('menu-open');trigger.focus({preventScroll:true});});
+})();
+</script>
+<script>
+(function(){
+ if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const targets=document.querySelectorAll('.key-emphasis');
+ const observer=new IntersectionObserver(function(items){items.forEach(function(item){if(item.isIntersecting){item.target.classList.add('emphasis-visible');observer.unobserve(item.target);}});},{threshold:.25});
+ targets.forEach(function(el){el.classList.add('emphasis-ready');observer.observe(el);});
 })();
 </script>
 </body>
