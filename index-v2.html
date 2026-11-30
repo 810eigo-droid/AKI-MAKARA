@@ -984,6 +984,36 @@ html.menu-open{overflow:hidden}
 }
 @media(max-width:359px){.benefit-info-row{grid-template-columns:62px minmax(0,1fr);gap:7px}.benefit-copy h3{font-size:17px}}
 
+
+/* Purposeful scroll choreography */
+.rv{--enter-x:0px;--enter-y:26px;--enter-scale:1;transform:translate3d(var(--enter-x),var(--enter-y),0) scale(var(--enter-scale));transition:opacity .7s ease,transform .85s cubic-bezier(.16,1,.3,1)}
+.rv.enter-left{--enter-x:-42px;--enter-y:0px}
+.rv.enter-right{--enter-x:42px;--enter-y:0px}
+.rv.enter-top{--enter-x:0px;--enter-y:-32px}
+.rv.enter-burst{--enter-scale:.88;--enter-y:0px}
+.rv.in{opacity:1;transform:translate3d(0,0,0) scale(1)}
+.motion-letter{display:inline-block;opacity:0;transform:translateY(.45em);transition:opacity .45s ease,transform .65s cubic-bezier(.16,1,.3,1);transition-delay:var(--letter-delay)}
+.in .motion-letter{opacity:1;transform:none}
+.text-type .motion-letter{transform:none;transition:opacity .01s linear;transition-delay:var(--letter-delay)}
+.text-type::after{content:"";display:inline-block;width:1px;height:.8em;background:currentColor;margin-left:4px;vertical-align:baseline;opacity:0}
+.text-type.in::after{animation:type-cursor .6s step-end 3}
+@keyframes type-cursor{0%,100%{opacity:0}50%{opacity:.8}}
+.benefit-art{position:relative}
+.benefit-art::after{content:"✧";position:absolute;right:4%;top:10%;font-size:22px;color:#b99748;opacity:0;pointer-events:none}
+.benefit-art.in::after{animation:tiny-star-burst 1s ease-out .25s both}
+@keyframes tiny-star-burst{0%{opacity:0;transform:scale(.3) rotate(-30deg)}45%{opacity:1;transform:scale(1.2) rotate(10deg)}100%{opacity:.55;transform:scale(1) rotate(0)}}
+.scroll-cue{animation:scroll-label 2.4s ease-in-out infinite}
+.scroll-cue span{animation:scroll-travel 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes scroll-label{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@keyframes scroll-travel{0%{transform:scaleY(.35);opacity:.55}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(.35);opacity:.55}}
+@media(max-width:819px){.rv.enter-left{--enter-x:-24px}.rv.enter-right{--enter-x:24px}.rv.enter-top{--enter-y:-22px}}
+@media(prefers-reduced-motion:reduce){
+ .rv,.rv.in{opacity:1;transform:none;transition:none}
+ .motion-letter{opacity:1;transform:none;transition:none}
+ .scroll-cue,.scroll-cue span,.benefit-art.in::after,.text-type.in::after{animation:none}
+ .text-type::after{display:none}
+}
+
 </style>
 </head>
 <!-- ============================================================
@@ -1270,19 +1300,42 @@ html.menu-open{overflow:hidden}
 </div>
 
 <script>
-// scroll reveal
+// Directional scroll reveal and staggered text animation
 (function(){
-  var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  },{rootMargin:'0px 0px -12% 0px',threshold:.08});
-  document.querySelectorAll('.rv').forEach(function(el,i){
-    el.style.transitionDelay = (i % 4) * 70 + 'ms';
-    io.observe(el);
-  });
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const supported='IntersectionObserver' in window;
+ if(reduce||!supported){document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));return;}
+ const extra=document.querySelectorAll('.gift-art-card,.benefit-info-row,.offer-rich,.benefit-art');
+ extra.forEach(el=>el.classList.add('rv'));
+ document.querySelectorAll('.gift-art-card').forEach((el,i)=>el.classList.add(i%2?'enter-right':'enter-left'));
+ document.querySelectorAll('.benefit-info-row').forEach((el,i)=>el.classList.add(i%2?'enter-right':'enter-left'));
+ document.querySelectorAll('.sblock').forEach((el,i)=>el.classList.add(['enter-left','enter-top','enter-right'][i%3]));
+ document.querySelectorAll('.sect-img').forEach((el,i)=>el.classList.add(i%2?'enter-right':'enter-left'));
+ document.querySelectorAll('.pf,.offer-rich').forEach(el=>el.classList.add('enter-top'));
+ document.querySelectorAll('.benefit-art').forEach(el=>el.classList.add('enter-burst'));
+ // Preserve original heading markup and accessible text while shifting individual characters.
+ document.querySelectorAll('.h2,.eyebrow').forEach(el=>{
+   if(el.closest('.sr-only'))return;
+   let index=0;
+   const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+   const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+   nodes.forEach(node=>{
+     const frag=document.createDocumentFragment();
+     for(const char of Array.from(node.nodeValue)){
+       if(/\s/.test(char)){frag.append(document.createTextNode(char));continue;}
+       const span=document.createElement('span');span.className='motion-letter';span.textContent=char;
+       span.style.setProperty('--letter-delay',Math.min(index++,28)*24+'ms');frag.append(span);
+     }
+     node.replaceWith(frag);
+   });
+   el.classList.add(el.classList.contains('eyebrow')?'text-type':'text-shift');
+ });
+ const observer=new IntersectionObserver(entries=>{
+   entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');observer.unobserve(e.target);}});
+ },{rootMargin:'0px 0px -5% 0px',threshold:.08});
+ document.querySelectorAll('.rv').forEach(el=>{el.style.transitionDelay='0ms';observer.observe(el);});
 })();
-
+ 
 // sticky CTA: PCはセクション②から、SPは既存タイミング / closingで非表示
 (function(){
   var sticky = document.getElementById('sticky');
