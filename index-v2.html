@@ -55,7 +55,7 @@ a{color:inherit}
 /* ============================================================
    SAMPLE 透かし
    ------------------------------------------------------------
-   本番公開時は <body class="is-sample"> 
+   本番公開時は <body class="is-sample">
 <button class="celestial-menu" type="button" aria-label="メニューを開く" aria-controls="site-menu" aria-expanded="false"><span></span><span></span><span></span></button>
 <dialog id="site-menu" class="celestial-dialog" aria-labelledby="menu-title">
  <button class="menu-close" type="button" aria-label="メニューを閉じる">×</button>
@@ -69,6 +69,8 @@ a{color:inherit}
  </nav>
  <a class="menu-line" href="https://line.me/R/ti/p/%40962awgxb">LINEで無料動画を受け取る ›</a>
 </dialog>
+<a class="back-to-top" href="#top" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 7-7 7 7M12 6v15" /></svg><span>TOP</span></a> 
+
 の is-sample を消すだけで、
    透かしと左上のDEMOバッジが両方まとめて消えます。
    ============================================================ */
@@ -1069,6 +1071,23 @@ html.menu-open{overflow:hidden}
  .steps-illustrated .st{grid-template-columns:76px minmax(0,1fr);gap:0 12px;padding:18px 14px}
  .steps-illustrated .st h4{font-size:17px}
 }
+
+/* Small persistent navigation and an animated star field */
+.celestial-menu span{height:2px}
+.back-to-top{position:fixed;right:12px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:205;width:44px;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid #cbb075;border-radius:22px;color:#f5dda8;background:#261733ed;box-shadow:0 3px 12px #160b2933;text-decoration:none;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s}
+.back-to-top.is-visible{opacity:1;visibility:visible;transform:none}
+.back-to-top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.back-to-top span{font:700 8px/1.2 sans-serif;letter-spacing:.12em}
+.back-to-top:focus-visible,.celestial-menu:focus-visible{outline:3px solid #f9e7b9;outline-offset:3px}
+.scroll-sky{position:relative;isolation:isolate;width:100vw;left:50%;transform:translateX(-50%);padding:28px 0 24px;overflow:hidden}
+.scroll-sky .scroll-cue{position:relative;z-index:1;margin:0}
+.sky-effects{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sky-spark{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);background:#fff5d4;box-shadow:0 0 8px 2px #ffe9b777;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:sky-twinkle 3.8s ease-in-out infinite;animation-delay:var(--delay)}
+.sky-meteor{position:absolute;top:12%;left:74%;width:105px;height:2px;background:linear-gradient(90deg,transparent,#fff4d3);border-radius:50%;opacity:0;filter:drop-shadow(0 0 3px #ffe3ad);transform:rotate(155deg);animation:sky-shoot 8s ease-out infinite}
+.meteor-two{top:5%;left:39%;width:75px;animation-delay:4s;animation-duration:11s}
+@keyframes sky-twinkle{0%,100%{opacity:.15;transform:scale(.5)}50%{opacity:.95;transform:scale(1.15)}}
+@keyframes sky-shoot{0%,74%{opacity:0;transform:translate(0,0) rotate(155deg)}77%{opacity:.9}89%,100%{opacity:0;transform:translate(-260px,120px) rotate(155deg)}}
+@media(prefers-reduced-motion:reduce){.sky-spark,.sky-meteor{animation:none}.sky-spark{opacity:.45}.sky-meteor{display:none}.back-to-top{transition:none}}
 </style>
 </head>
 <!-- ============================================================
@@ -1110,7 +1129,7 @@ html.menu-open{overflow:hidden}
 <p class="cta-note cta-note-breaks">※ 費用は一切かかりません<span class="pc-note-slash">／</span><span class="sp-note-period">。</span><br class="sp-note-break"><b>いつでもブロック</b>できます<span class="sp-note-period">。</span></p>
     </div>
 
-    <p class="scroll-cue">Scroll<span></span></p>
+    <div class="scroll-sky"><div class="sky-effects" aria-hidden="true"><i class="sky-spark" style="--x:4%;--y:10%;--delay:0s;--size:10px"></i><i class="sky-spark" style="--x:41%;--y:33%;--delay:-0.63s;--size:4px"></i><i class="sky-spark" style="--x:78%;--y:56%;--delay:-1.26s;--size:4px"></i><i class="sky-spark" style="--x:23%;--y:79%;--delay:-1.89s;--size:10px"></i><i class="sky-spark" style="--x:60%;--y:24%;--delay:-2.52s;--size:4px"></i><i class="sky-spark" style="--x:5%;--y:47%;--delay:-3.15s;--size:4px"></i><i class="sky-spark" style="--x:42%;--y:70%;--delay:-3.78s;--size:10px"></i><i class="sky-spark" style="--x:79%;--y:15%;--delay:-4.41s;--size:4px"></i><i class="sky-spark" style="--x:24%;--y:38%;--delay:-5.04s;--size:4px"></i><i class="sky-spark" style="--x:61%;--y:61%;--delay:-5.67s;--size:10px"></i><i class="sky-spark" style="--x:6%;--y:84%;--delay:-6.3s;--size:4px"></i><i class="sky-spark" style="--x:43%;--y:29%;--delay:-6.93s;--size:4px"></i><i class="sky-spark" style="--x:80%;--y:52%;--delay:-7.56s;--size:10px"></i><i class="sky-spark" style="--x:25%;--y:75%;--delay:-8.19s;--size:4px"></i><i class="sky-spark" style="--x:62%;--y:20%;--delay:-8.82s;--size:4px"></i><i class="sky-spark" style="--x:7%;--y:43%;--delay:-9.45s;--size:10px"></i><i class="sky-meteor meteor-one"></i><i class="sky-meteor meteor-two"></i></div><p class="scroll-cue">Scroll<span></span></p></div>
   </div>
 </section>
 
@@ -1432,6 +1451,14 @@ html.menu-open{overflow:hidden}
  const targets=document.querySelectorAll('.key-emphasis');
  const observer=new IntersectionObserver(function(items){items.forEach(function(item){if(item.isIntersecting){item.target.classList.add('emphasis-visible');observer.unobserve(item.target);}});},{threshold:.25});
  targets.forEach(function(el){el.classList.add('emphasis-ready');observer.observe(el);});
+})();
+</script>
+<script>
+(function(){
+ const topLink=document.querySelector('.back-to-top');
+ function updateTop(){topLink.classList.toggle('is-visible',window.scrollY>280);}
+ window.addEventListener('scroll',updateTop,{passive:true});updateTop();
+ topLink.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});document.getElementById('top').setAttribute('tabindex','-1');document.getElementById('top').focus({preventScroll:true});});
 })();
 </script>
 </body>
