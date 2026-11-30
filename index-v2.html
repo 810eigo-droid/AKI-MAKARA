@@ -1034,6 +1034,11 @@ html.menu-open{overflow:hidden}
 }
 @media(max-width:359px){.story .why-card-heading{grid-template-columns:68px minmax(0,1fr);gap:10px}.story .why-card-heading h3{font-size:17px}}
 
+
+/* Mobile-only: increase the closing message by 1px; retain authored line breaks. */
+@media(max-width:699px){
+  .problem-close{font-size:clamp(16px,calc(4vw + 1px),20px)}
+}
 </style>
 </head>
 <!-- ============================================================
