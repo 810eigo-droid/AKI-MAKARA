@@ -1014,6 +1014,26 @@ html.menu-open{overflow:hidden}
  .text-type::after{display:none}
 }
 
+
+/* Illustrated Why cards */
+.why-divider{display:flex;align-items:center;justify-content:center;gap:16px;color:#ba9552;font-size:26px;margin:18px auto 32px}
+.why-divider span{height:1px;width:68px;background:linear-gradient(90deg,transparent,#c4a05d,transparent)}
+.story .why-card-heading{display:grid;grid-template-columns:135px minmax(0,1fr);gap:22px;align-items:center;margin-bottom:24px}
+.story .why-art svg{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 5px #79538612)}
+.story .why-card-heading h3{margin:0;padding:0}
+.story .why-card-heading h3::after{margin:15px 0 0;width:90px}
+.story .sblock{background:radial-gradient(ellipse at 0 0,#f0e4f58c,transparent 55%),linear-gradient(145deg,#fffefa,#fff)}
+.story .sblock .num{z-index:1}
+.story .qlist{position:relative;box-shadow:inset 0 1px 0 #fff}
+@media(min-width:700px){.story .why-card-heading{padding-right:32px}.story .sblock .num{top:18px;right:22px;font-size:34px}}
+@media(max-width:699px){
+ .story .why-card-heading{grid-template-columns:86px minmax(0,1fr);gap:12px;margin-bottom:22px}
+ .story .why-card-heading h3{font-size:clamp(18px,4.7vw,22px);line-height:1.65}
+ .story .sblock .num{margin-bottom:6px;font-size:28px}
+ .story .sblock{padding:20px 18px 24px}
+}
+@media(max-width:359px){.story .why-card-heading{grid-template-columns:68px minmax(0,1fr);gap:10px}.story .why-card-heading h3{font-size:17px}}
+
 </style>
 </head>
 <!-- ============================================================
@@ -1084,18 +1104,16 @@ html.menu-open{overflow:hidden}
   <div class="wrap">
     <p class="eyebrow rv">Why</p>
     <h2 class="h2 rv">なぜ「魂の設計図」を<br><em>知る必要があるのか</em></h2>
-    <div class="rule rv"></div>
+    <div class="why-divider rv" aria-hidden="true"><span></span>✧<span></span></div>
 
     <div class="sblock rv">
-      <span class="num">01</span>
-      <h3>先の見えない時代に、<br>頼れるのは「自分の軸」だけ</h3>
+      <span class="num">01</span><div class="why-card-heading"><div class="why-art" aria-hidden="true"><svg viewBox="0 0 180 155" focusable="false"><ellipse cx="90" cy="80" rx="78" ry="65" fill="#f0e6f4"/><ellipse cx="90" cy="140" rx="57" ry="7" fill="#d1bddb" opacity=".25"/><circle cx="90" cy="77" r="53" fill="#fffaf0" stroke="#c6a564" stroke-width="2"/><circle cx="90" cy="77" r="43" fill="none" stroke="#d7c19a"/><path d="M90 29v10m0 76v10m-48-48h10m76 0h10" stroke="#b49350" stroke-width="2"/><g transform="rotate(25 90 77)"><path d="M90 38l13 39-13 39-13-39z" fill="#b99bca" stroke="#8e689f"/><path d="M90 38v39H77z" fill="#704983"/><path d="M90 77h13l-13 39z" fill="#f1e6f3"/></g><circle cx="90" cy="77" r="5" fill="#e4c883" stroke="#ad8544"/><path d="M80 22v-6a10 10 0 0120 0v6" fill="none" stroke="#c6a564" stroke-width="3"/><path d="M22 30l3 9 9 3-9 3-3 9-3-9-9-3 9-3zm132 80l2 7 7 2-7 2-2 7-2-7-7-2 7-2z" fill="#cfb16f"/><path d="M22 116q-9-17 3-25q11 13-3 25m2 0q6-16 18-10q-4 13-18 10" fill="#bdc7b1" opacity=".75"/></svg></div><h3>先の見えない時代に、<br>頼れるのは「自分の軸」だけ</h3></div>
       <p>時代がどう変わっても、どんな困難が訪れても、揺らがないものがあります。それは<strong class="key-emphasis">自分自身の設計図を知っている</strong>ということ。</p>
       <p>夢や情熱だけでは、道は拓けません。自分に何が備わっていて、どこへ向かうべきなのか。その地図を持っているかどうかで、同じ努力の結果はまったく変わってきます。</p>
     </div>
 
     <div class="sblock rv">
-      <span class="num">02</span>
-      <h3>星は、あなたが生まれた瞬間の<br>すべてを記録している</h3>
+      <span class="num">02</span><div class="why-card-heading"><div class="why-art" aria-hidden="true"><svg viewBox="0 0 180 155" focusable="false"><ellipse cx="90" cy="80" rx="78" ry="65" fill="#f0e6f4"/><ellipse cx="90" cy="140" rx="57" ry="7" fill="#d1bddb" opacity=".25"/><circle cx="90" cy="77" r="55" fill="#f7f1fb" stroke="#c5a56b"/><circle cx="90" cy="77" r="43" fill="none" stroke="#d2bce0"/><ellipse cx="90" cy="77" rx="55" ry="24" fill="none" stroke="#d7bf86" transform="rotate(-25 90 77)"/><path d="M47 91l23-38 33 29 25-38" stroke="#a685bd" stroke-width="2" fill="none"/><g fill="#a685bd" stroke="#fff" stroke-width="2"><circle cx="47" cy="91" r="5"/><circle cx="70" cy="53" r="6"/><circle cx="103" cy="82" r="5"/><circle cx="128" cy="44" r="6"/></g><path d="M107 107a15 15 0 0014-23 17 17 0 11-14 23" fill="#d3b675"/><path d="M22 30l3 9 9 3-9 3-3 9-3-9-9-3 9-3zm132 80l2 7 7 2-7 2-2 7-2-7-7-2 7-2z" fill="#cfb16f"/><path d="M22 116q-9-17 3-25q11 13-3 25m2 0q6-16 18-10q-4 13-18 10" fill="#bdc7b1" opacity=".75"/></svg></div><h3>星は、あなたが生まれた瞬間の<br>すべてを記録している</h3></div>
       <p>生まれた日、時間、場所。その瞬間の空の配置は、二度と同じものが訪れません。だからこそそこには、<strong class="key-emphasis">あなただけの情報</strong>が刻まれています。</p>
       <ul class="qlist">
         <li>あなたの魂の特性は？</li>
@@ -1105,8 +1123,7 @@ html.menu-open{overflow:hidden}
     </div>
 
     <div class="sblock rv">
-      <span class="num">03</span>
-      <h3>知ったあとに、<br>「どう動くか」までをお伝えします</h3>
+      <span class="num">03</span><div class="why-card-heading"><div class="why-art" aria-hidden="true"><svg viewBox="0 0 180 155" focusable="false"><ellipse cx="90" cy="80" rx="78" ry="65" fill="#f0e6f4"/><ellipse cx="90" cy="140" rx="57" ry="7" fill="#d1bddb" opacity=".25"/><path d="M26 127q37-48 70-40t47-55" fill="none" stroke="#e4d5ee" stroke-width="28"/><path d="M26 127q37-48 70-40t47-55" fill="none" stroke="#c1a263" stroke-width="2" stroke-dasharray="4 6"/><g fill="#b18bc1" stroke="#fff" stroke-width="3"><circle cx="32" cy="120" r="7"/><circle cx="80" cy="87" r="7"/><circle cx="123" cy="77" r="7"/></g><path d="M143 18l4 12 13 3-13 4-4 13-4-13-13-4 13-3z" fill="#d5b66c"/><path d="M49 94V39m0 0h37l-9 10 9 10H49" fill="#efe2f3" stroke="#af8b54" stroke-width="2"/><path d="M22 30l3 9 9 3-9 3-3 9-3-9-9-3 9-3zm132 80l2 7 7 2-7 2-2 7-2-7-7-2 7-2z" fill="#cfb16f"/><path d="M22 116q-9-17 3-25q11 13-3 25m2 0q6-16 18-10q-4 13-18 10" fill="#bdc7b1" opacity=".75"/></svg></div><h3>知ったあとに、<br>「どう動くか」までをお伝えします</h3></div>
       <p>設計図を読み解くだけでは、人生は変わりません。大切なのは、<strong class="key-emphasis">読み解いた先の一歩</strong>です。</p>
       <p>しあわせ超開運メソッドを、47分のプレミアム動画セミナーでお届けします。</p>
       <p>動画を見ながら、心に残ったことや、これから取り組んでみたいことを振り返ってみてください。</p>
