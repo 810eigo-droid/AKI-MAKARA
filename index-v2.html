@@ -929,6 +929,21 @@ html.menu-open{overflow:hidden}
 @media(max-width:819px){.offer-rich{padding:24px 16px}.offer-rich .offer-list li{padding:14px 6px;font-size:15px}.offer-rich .offer-list .ic{flex-basis:23px;width:23px;height:23px}}
 @media(prefers-reduced-motion:reduce){.key-emphasis.emphasis-ready{background-size:100% .28em;transition:none}}
 
+
+/* Desktop floating CTA from section two; larger mobile button text */
+@media(min-width:820px){
+ .sticky{display:block;padding:6px 20px;background:rgba(27,18,51,.94)}
+ .sticky .cta{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 20px;font-size:16px;max-width:520px}
+ .sticky .cta .sm{display:none}
+ .sticky .cta::after{display:none}
+}
+@media(max-width:819px){
+ .cta{font-size:clamp(16px,calc(3.9vw + 1px),19px)}
+ .fv-banner-html{font-size:clamp(12px,calc(3.35vw + 1px),19px)}
+ .sticky .cta{font-size:15px}
+ .menu-line{font-size:15px}
+}
+
 </style>
 </head>
 <!-- ============================================================
@@ -1233,13 +1248,15 @@ html.menu-open{overflow:hidden}
   });
 })();
 
-// sticky CTA: FVを抜けたら出す / フッター手前で引っ込める
+// sticky CTA: PCはセクション②から、SPは既存タイミング / closingで非表示
 (function(){
   var sticky = document.getElementById('sticky');
   var fv = document.querySelector('.fv');
   var closing = document.querySelector('.closing');
+  var sectionTwo = document.querySelector('.fv-banner-entry');
   function update(){
-    var passedFv = window.scrollY > fv.offsetHeight * .85;
+    var desktop = window.matchMedia('(min-width:820px)').matches;
+    var passedFv = desktop ? sectionTwo.getBoundingClientRect().top <= 0 : window.scrollY > fv.offsetHeight * .85;
     var atClosing = closing.getBoundingClientRect().top < window.innerHeight * .9;
     sticky.classList.toggle('show', passedFv && !atClosing);
   }
