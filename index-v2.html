@@ -809,6 +809,17 @@ footer .cr{font-family:var(--script);font-style:italic;letter-spacing:.1em;margi
 html.menu-open{overflow:hidden}
 @media(max-width:819px){.demo-badge{max-width:calc(100% - 66px);white-space:normal;font-size:6px;line-height:1.2}.fv-entry{padding:24px 16px 22px}.fv-entry-sky{right:10%;width:130px;height:130px;font-size:120px}.fv-free{width:132px;height:132px;margin-left:8%;margin-bottom:24px}.fv-free strong{font-size:80px}.fv-free>span{font-size:18px}.fv-gold-button{padding:12px 10px;gap:8px}.line-bubble{width:38px;height:38px;font-size:11px}.fv-entry-note{font-size:10px}}
 
+
+/* Requested mobile-only offer and reassurance line breaks */
+.sp-note-period,.sp-note-break{display:none}
+@media(max-width:819px){
+ .offer-note-breaks .sp-offer-line{display:block;white-space:nowrap}
+ .offer-note-breaks{font-size:clamp(10px,3.05vw,14px);letter-spacing:0}
+ .offer-note-breaks .pc-offer-break,.cta-note-breaks .pc-note-slash{display:none}
+ .cta-note-breaks .sp-note-period{display:inline}
+ .cta-note-breaks .sp-note-break{display:block}
+}
+
 </style>
 </head>
 <!-- ============================================================
@@ -845,7 +856,7 @@ html.menu-open{overflow:hidden}
 
     <div class="offer">
       <h2>しあわせ超開運メソッド<br><span class="free">無料動画セミナー</span></h2>
-      <p class="offer-note">ご登録いただいた<b>その場で</b>、47分の動画が届きます。<br><b>翌日</b>に「魂の色診断」をLINEでご案内します。</p>
+      <p class="offer-note offer-note-breaks"><span class="sp-offer-line">ご登録いただいた<b>その場で</b>、47分の動画が</span><span class="sp-offer-line">届きます。<br class="pc-offer-break"><b>翌日</b>に「魂の色診断」をLINEで</span><span class="sp-offer-line">ご案内します。</span></p>
 
       <ul class="offer-list">
         <li><span class="ic">1</span><span><b>特典1</b>／しあわせ超開運メソッド プレミアム動画セミナー<br>47分・スマホ視聴可<br>登録直後にお届け</span></li>
@@ -859,9 +870,7 @@ html.menu-open{overflow:hidden}
         <span class="sm">＼ まずは公式LINEに登録 ／</span>
         LINEで無料動画を受け取る
       </a>
-      <p class="cta-note">
-        ※ 費用は一切かかりません／<b>いつでもブロック</b>できます
-      </p>
+      <p class="cta-note cta-note-breaks">※ 費用は一切かかりません<span class="pc-note-slash">／</span><span class="sp-note-period">。</span><br class="sp-note-break"><b>いつでもブロック</b>できます<span class="sp-note-period">。</span></p>
     </div>
 
     <p class="scroll-cue">Scroll<span></span></p>
