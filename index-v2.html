@@ -55,7 +55,21 @@ a{color:inherit}
 /* ============================================================
    SAMPLE 透かし
    ------------------------------------------------------------
-   本番公開時は <body class="is-sample"> の is-sample を消すだけで、
+   本番公開時は <body class="is-sample"> 
+<button class="celestial-menu" type="button" aria-label="メニューを開く" aria-controls="site-menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<dialog id="site-menu" class="celestial-dialog" aria-labelledby="menu-title">
+ <button class="menu-close" type="button" aria-label="メニューを閉じる">×</button>
+ <p class="menu-eyebrow">SHIAWASE</p><h2 id="menu-title">しあわせ超開運メソッド</h2>
+ <nav aria-label="ページ内メニュー">
+ <a href="#top"><small>01</small>トップ<span>↗</span></a>
+ <a href="#about"><small>02</small>魂の設計図とは<span>↗</span></a>
+ <a href="#gifts"><small>03</small>4つの特典<span>↗</span></a>
+ <a href="#profile"><small>04</small>講師プロフィール<span>↗</span></a>
+ <a href="#entry"><small>05</small>受け取りの流れ<span>↗</span></a>
+ </nav>
+ <a class="menu-line" href="https://line.me/R/ti/p/%40962awgxb">LINEで無料動画を受け取る ›</a>
+</dialog>
+の is-sample を消すだけで、
    透かしと左上のDEMOバッジが両方まとめて消えます。
    ============================================================ */
 .watermark,.demo-badge{display:none}
@@ -764,6 +778,37 @@ footer .cr{font-family:var(--script);font-style:italic;letter-spacing:.1em;margi
  .gifts .gift-intro-pc-break,.gifts .gift-intro-period{display:none}
 }
 
+
+/* Gold registration panel immediately beneath hero */
+.fv-entry{position:relative;isolation:isolate;overflow:hidden;max-width:760px;margin:auto;padding:28px 20px 24px;background:radial-gradient(ellipse at 80% 20%,#7952a0aa,transparent 55%),radial-gradient(ellipse at 10% 30%,#81567a99,transparent 45%),#170d2b;color:#fff;text-align:center}
+.fv-entry::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.65;background-image:radial-gradient(2px 2px at 10% 20%,#ffe3a5,transparent),radial-gradient(2px 2px at 70% 10%,white,transparent),radial-gradient(2px 2px at 40% 65%,#ffe3a5,transparent);background-size:77px 91px}
+.fv-entry-sky{position:absolute;z-index:-1;right:8%;top:24px;width:170px;height:170px;display:grid;place-items:center;border:1px solid #dfbe74;border-radius:50%;font-size:150px;line-height:1;color:#ffe2a0;text-shadow:0 0 22px #fbc25c;transform:rotate(-20deg);box-shadow:0 0 0 12px #deb25b22,0 0 0 13px #deb25b66,0 0 0 24px #deb25b11,0 0 45px #e9a34a55}
+.fv-free{width:158px;height:158px;margin:0 auto 26px 10%;border:1px solid #f6da92;border-radius:50%;background:radial-gradient(circle,#493056,#190d2e 75%);outline:1px solid #bc9658;outline-offset:5px;box-shadow:0 0 26px #e2b06344,inset 0 0 20px #b6813b33;display:flex;flex-direction:column;justify-content:center;font-family:var(--serif)}
+.fv-free>span{font-size:21px;line-height:1.4;letter-spacing:.15em}
+.fv-free strong{font-family:Georgia,serif;font-size:97px;line-height:1;color:#f5d47f;text-shadow:0 2px 12px #d6973e66;font-weight:400}
+.fv-free small{font-family:var(--serif);font-size:29px}
+.fv-gold-button{display:flex;align-items:center;justify-content:center;gap:12px;padding:16px 18px;text-decoration:none;color:#251500;font-weight:900;font-size:clamp(14px,3.8vw,22px);line-height:1.5;border-radius:60px;border:2px solid #ffedba;background:linear-gradient(115deg,#b57b1e,#ffe6a0 28%,#e9b63f 60%,#bb7f1d);box-shadow:0 0 0 3px #b77c2c,0 0 22px #ecc46788,inset 0 0 0 3px #f8d66a}
+.fv-gold-button:hover{filter:brightness(1.08)}
+.line-bubble{flex-shrink:0;display:grid;place-items:center;background:#fff3c9;border-radius:50%;width:48px;height:48px;font-family:var(--sans);font-size:13px;box-shadow:0 3px 6px #5e380033}
+.fv-gold-button>span:last-child{font-size:32px;font-weight:400}
+.fv-entry-note{font-size:12px;line-height:1.8;margin:17px 0 0;color:#f0e4ef}
+.fv-entry-note span{display:inline-block}
+.celestial-menu{position:fixed;right:12px;top:calc(14px + env(safe-area-inset-top,0px));z-index:210;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:44px;height:44px;border-radius:50%;border:1px solid #d7b66b;background:#21132ee8;box-shadow:0 3px 12px #150b2926;cursor:pointer}
+.celestial-menu span{width:18px;height:1px;background:#f3dba4}
+.celestial-menu span:nth-child(2){width:13px;align-self:flex-end;margin-right:12px}
+.celestial-dialog{position:fixed;inset:0 0 0 auto;margin:0;width:min(390px,100%);max-width:100%;height:100dvh;max-height:100dvh;padding:78px 26px 32px;border:0;border-left:1px solid #c8a366;color:#f8edf8;background:radial-gradient(ellipse at top right,#583a6a,transparent 55%),#1b102c;overflow:auto}
+.celestial-dialog::backdrop{background:#0c0615aa;backdrop-filter:blur(4px)}
+.menu-close{position:absolute;top:20px;right:18px;width:44px;height:44px;border:1px solid #d8b87877;border-radius:50%;background:transparent;color:#f3dbac;font-size:30px;cursor:pointer}
+.menu-eyebrow{font-family:Georgia,serif;letter-spacing:.28em;font-size:12px;color:#d6b778;margin:0 0 10px}
+.celestial-dialog h2{font-family:var(--serif);font-size:20px;margin:0 0 28px}
+.celestial-dialog nav a{display:flex;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid #e3c17833;text-decoration:none;font-size:16px}
+.celestial-dialog nav small{font:italic 15px Georgia,serif;color:#d6b778}
+.celestial-dialog nav a span{margin-left:auto;color:#d6b778}
+.menu-line{display:block;margin-top:30px;padding:15px 10px;text-align:center;text-decoration:none;border-radius:8px;background:linear-gradient(120deg,#f5daa0,#c39b49);color:#241337;font-size:14px;font-weight:700}
+.celestial-menu:focus-visible,.celestial-dialog a:focus-visible,.menu-close:focus-visible,.fv-gold-button:focus-visible{outline:3px solid #bb8ee0;outline-offset:4px}
+html.menu-open{overflow:hidden}
+@media(max-width:819px){.demo-badge{max-width:calc(100% - 66px);white-space:normal;font-size:6px;line-height:1.2}.fv-entry{padding:24px 16px 22px}.fv-entry-sky{right:10%;width:130px;height:130px;font-size:120px}.fv-free{width:132px;height:132px;margin-left:8%;margin-bottom:24px}.fv-free strong{font-size:80px}.fv-free>span{font-size:18px}.fv-gold-button{padding:12px 10px;gap:8px}.line-bubble{width:38px;height:38px;font-size:11px}.fv-entry-note{font-size:10px}}
+
 </style>
 </head>
 <!-- ============================================================
@@ -778,7 +823,7 @@ footer .cr{font-family:var(--script);font-style:italic;letter-spacing:.1em;margi
 <!-- ==================== FV ==================== -->
 <!-- FVは2026-11-30修正版。旧版用画像は上書きせず保持。
      画像内の文字は検索エンジンに読まれないため、同じ内容を下の h1 に持たせている（画面上は非表示） -->
-<section class="fv">
+<section class="fv" id="top">
   <h1 class="sr-only">もう、がんばらなくていい。才能・使命・飛躍のタイミング。全部あなたが持ってきた星が知らせてくれます。あなたの運命をお伝えする無料動画セミナー</h1>
 
   <a class="fv-img" href="https://line.me/R/ti/p/%40962awgxb" aria-label="LINEで無料動画を受け取る">
@@ -788,6 +833,13 @@ footer .cr{font-family:var(--script);font-style:italic;letter-spacing:.1em;margi
       <img src="images/fv-20261130-sp.webp" alt="" fetchpriority="high" decoding="async">
     </picture>
   </a>
+
+<div class="fv-entry" aria-label="無料動画セミナーへのご登録">
+ <div class="fv-entry-sky" aria-hidden="true">✧</div>
+ <div class="fv-free"><span>参加費</span><strong>0<small>円</small></strong></div>
+ <a class="fv-gold-button" href="https://line.me/R/ti/p/%40962awgxb"><span class="line-bubble" aria-hidden="true">LINE</span><span>LINEで無料セミナーを受け取る</span><span aria-hidden="true">›</span></a>
+ <p class="fv-entry-note">費用は一切かかりません<span>／いつでもブロック可能です</span></p>
+</div>
 
   <div class="wrap fv-inner">
 
@@ -837,7 +889,7 @@ footer .cr{font-family:var(--script);font-style:italic;letter-spacing:.1em;margi
 </section>
 
 <!-- ==================== STORY ==================== -->
-<section class="story pad">
+<section class="story pad" id="about">
   <div class="wrap">
     <p class="eyebrow rv">Why</p>
     <h2 class="h2 rv">なぜ「魂の設計図」を<br><em>知る必要があるのか</em></h2>
@@ -872,7 +924,7 @@ footer .cr{font-family:var(--script);font-style:italic;letter-spacing:.1em;margi
 </section>
 
 <!-- ==================== GIFTS ==================== -->
-<section class="gifts pad">
+<section class="gifts pad" id="gifts">
   <div class="wrap-gift">
     <p class="eyebrow rv">Gift</p>
     <h2 class="h2 rv gift-heading"><span class="gift-heading-lead">動画とともに、自分を見つめる</span><em>4つの特典</em></h2>
@@ -888,7 +940,7 @@ footer .cr{font-family:var(--script);font-style:italic;letter-spacing:.1em;margi
 </section>
 
 <!-- ==================== PROFILE ==================== -->
-<section class="profile pad">
+<section class="profile pad" id="profile">
   <div class="wrap">
     <p class="eyebrow rv">Profile</p>
     <h2 class="h2 rv">お届けするのは、<em>こんな人です</em></h2>
@@ -1093,6 +1145,17 @@ footer .cr{font-family:var(--script);font-style:italic;letter-spacing:.1em;margi
       if(d.open){ all.forEach(function(o){ if(o!==d) o.open = false; }); }
     });
   });
+})();
+</script>
+<script>
+(function(){
+ const trigger=document.querySelector('.celestial-menu'),panel=document.getElementById('site-menu');
+ function closeMenu(){panel.close();}
+ trigger.addEventListener('click',function(){panel.showModal();trigger.setAttribute('aria-expanded','true');document.documentElement.classList.add('menu-open');});
+ panel.querySelector('.menu-close').addEventListener('click',closeMenu);
+ panel.addEventListener('click',function(e){if(e.target===panel){const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeMenu();}});
+ panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+ panel.addEventListener('close',function(){trigger.setAttribute('aria-expanded','false');document.documentElement.classList.remove('menu-open');trigger.focus({preventScroll:true});});
 })();
 </script>
 </body>
