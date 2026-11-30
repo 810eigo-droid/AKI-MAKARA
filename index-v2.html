@@ -859,6 +859,26 @@ html.menu-open{overflow:hidden}
  .fv-banner-html{padding:17px 22px}
 }
 
+
+/* Restore the prominent desktop CTA; retain subdued mobile styling */
+@media(min-width:820px){
+ .fv-banner-entry{padding:1px 0 18px;background:#170d2b}
+ .fv-banner-html{
+  margin:20px 24px 16px;padding:16px 18px;gap:12px;
+  background:linear-gradient(115deg,#b57b1e,#ffe6a0 28%,#e9b63f 60%,#bb7f1d);
+  color:#251500;border:2px solid #ffedba;border-radius:60px;
+  box-shadow:0 0 0 3px #b77c2c,0 0 22px #ecc46788,inset 0 0 0 3px #f8d66a;
+  font-size:22px;font-weight:900;line-height:1.5;
+ }
+ .fv-banner-html:hover{filter:brightness(1.08)}
+ .fv-banner-html .line-bubble{
+  width:48px;height:48px;font-size:13px;background:#fff3c9;color:#251500;
+  box-shadow:0 3px 6px #5e380033;
+ }
+ .fv-banner-html>span:last-child{font-size:32px;font-weight:400;color:#251500}
+ .fv-banner-entry .fv-entry-note{margin:4px 8px 0}
+}
+
 </style>
 </head>
 <!-- ============================================================
