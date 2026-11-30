@@ -1039,6 +1039,36 @@ html.menu-open{overflow:hidden}
 @media(max-width:699px){
   .problem-close{font-size:clamp(16px,calc(4vw + 1px),20px)}
 }
+
+/* Illustrated participation flow */
+.steps-illustrated{background:radial-gradient(ellipse at 12% 10%,#fff9e9a6,transparent 45%),radial-gradient(ellipse at 90% 90%,#e6d9f4a6,transparent 45%),#f6f0f8}
+.steps-illustrated .step-grid{gap:38px;max-width:1120px;position:relative}
+.steps-illustrated .st{padding:24px 24px 28px;text-align:center;border:1px solid #e4d6ec;border-top:3px solid #ceb071;border-radius:20px;background:linear-gradient(155deg,#fffefb,#fff 60%,#faf5fc);box-shadow:0 12px 28px -18px #67478066}
+.steps-illustrated .st .no{position:relative;left:auto;top:auto;margin:0 auto 5px;width:auto;height:auto;background:none;box-shadow:none;border-radius:0;color:#94713a;display:flex;align-items:center;justify-content:center;gap:9px;font-size:27px;font-style:normal;line-height:1.2}
+.steps-illustrated .no span{font-family:var(--sans);font-size:10px;letter-spacing:.15em;font-weight:700}
+.step-illustration{max-width:220px;margin:4px auto 18px}
+.step-illustration svg{display:block;width:100%;height:auto}
+.steps-illustrated .st h4{font-size:20px;line-height:1.65;margin:0 0 14px}
+.steps-illustrated .st h4::after{content:"";display:block;width:45px;height:2px;background:linear-gradient(90deg,#c9a45b,#e6d8ef);margin:14px auto}
+.steps-illustrated .st p{font-size:15px;line-height:1.9;text-align:left}
+.steps-illustrated .st:not(:last-child)::after{content:"";position:absolute;width:13px;height:13px;border-right:2px solid #b49151;border-bottom:2px solid #b49151;left:calc(50% - 7px);bottom:-26px;transform:rotate(45deg)}
+@media(min-width:900px){
+ .steps-illustrated .step-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .steps-illustrated .st:not(:last-child)::after{left:auto;right:-27px;top:47%;bottom:auto;transform:rotate(-45deg)}
+}
+@media(max-width:899px){
+ .steps-illustrated .step-grid{max-width:540px;grid-template-columns:1fr}
+ .steps-illustrated .st{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 16px;padding:20px 18px 24px;text-align:left}
+ .steps-illustrated .st .no{grid-column:1;grid-row:1;margin:0 0 4px;font-size:24px}
+ .steps-illustrated .step-illustration{grid-column:1;grid-row:2 / span 2;align-self:start;width:100%;margin:2px 0 0}
+ .steps-illustrated .st h4{grid-column:2;grid-row:1 / span 2;align-self:center;font-size:18px;margin:0 0 10px}
+ .steps-illustrated .st h4::after{margin:10px 0 0}
+ .steps-illustrated .st p{grid-column:2;grid-row:3;font-size:14px;line-height:1.85}
+}
+@media(max-width:359px){
+ .steps-illustrated .st{grid-template-columns:76px minmax(0,1fr);gap:0 12px;padding:18px 14px}
+ .steps-illustrated .st h4{font-size:17px}
+}
 </style>
 </head>
 <!-- ============================================================
@@ -1223,7 +1253,7 @@ html.menu-open{overflow:hidden}
 </section>
 
 <!-- ==================== STEPS ==================== -->
-<section class="steps pad" id="entry">
+<section class="steps pad steps-illustrated" id="entry">
   <div class="wrap-w">
     <p class="eyebrow rv">How to</p>
     <h2 class="h2 rv">ご参加は、<em>3ステップ</em></h2>
@@ -1231,17 +1261,17 @@ html.menu-open{overflow:hidden}
 
     <div class="step-grid">
       <div class="st rv">
-        <div class="no">1</div>
+        <div class="no"><span>STEP</span>01</div><div class="step-illustration" aria-hidden="true"><svg viewBox="0 0 220 170" focusable="false"><ellipse cx="110" cy="88" rx="91" ry="68" fill="#f1e8f6"/><ellipse cx="112" cy="151" rx="66" ry="7" fill="#d9c9e4" opacity=".45"/><g fill="none" stroke="#c6a35e" stroke-width="1.5"><path d="M32 48h14m-7-7v14M179 115h14m-7-7v14"/><circle cx="182" cy="41" r="4"/><path d="m48 123 4-8 4 8-4 8z"/></g><rect x="68" y="15" width="84" height="135" rx="14" fill="#fffdf8" stroke="#80619b" stroke-width="2.5"/><rect x="77" y="34" width="66" height="96" rx="5" fill="#f5eef8"/><path d="M98 25h24" stroke="#c5a262" stroke-width="3" stroke-linecap="round"/><rect x="83" y="69" width="54" height="24" rx="12" fill="#c6a05b"/><path d="m96 81 5 5 12-12" fill="none" stroke="white" stroke-width="2.5"/><circle cx="110" cy="140" r="3" fill="#c6a05b"/><path d="m125 95-9-20c-3-6-10-2-8 3l10 28-9-7c-7-4-11 3-6 8l20 23c7 8 18 7 24 0l9-12c4-7 1-14-5-16l-15-6-11 0z" fill="#f8e3d1" stroke="#bd927e" stroke-width="2"/><path d="m99 62-5-8m19 5 1-10m17 15 7-7" stroke="#c6a05b" stroke-width="2" stroke-linecap="round"/></svg></div>
         <h4>ボタンをタップ</h4>
         <p>ボタンから公式LINEの友だち追加画面へ進みます。</p>
       </div>
       <div class="st rv">
-        <div class="no">2</div>
+        <div class="no"><span>STEP</span>02</div><div class="step-illustration" aria-hidden="true"><svg viewBox="0 0 220 170" focusable="false"><ellipse cx="110" cy="88" rx="91" ry="68" fill="#f1e8f6"/><ellipse cx="112" cy="151" rx="66" ry="7" fill="#d9c9e4" opacity=".45"/><g fill="none" stroke="#c6a35e" stroke-width="1.5"><path d="M32 48h14m-7-7v14M179 115h14m-7-7v14"/><circle cx="182" cy="41" r="4"/><path d="m48 123 4-8 4 8-4 8z"/></g><rect x="67" y="16" width="85" height="135" rx="14" fill="#fffdf8" stroke="#80619b" stroke-width="2.5"/><path d="M98 26h24" stroke="#c5a262" stroke-width="3" stroke-linecap="round"/><rect x="76" y="36" width="67" height="95" rx="5" fill="#f0f4ec"/><path d="M91 51h40a9 9 0 0 1 9 9v25a9 9 0 0 1-9 9h-19l-13 10 2-10H91a9 9 0 0 1-9-9V60a9 9 0 0 1 9-9" fill="#6a9676"/><circle cx="106" cy="67" r="7" fill="#fff"/><path d="M94 85c0-13 24-13 24 0" fill="#fff"/><path d="M126 65v13m-6-6h12" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="153" cy="122" r="23" fill="#fff9e9" stroke="#c6a35e" stroke-width="2"/><path d="m143 122 7 7 14-16" fill="none" stroke="#8564a3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <h4>公式LINEを友だち追加</h4>
         <p>まずは公式LINEを友だち追加してください。</p>
       </div>
       <div class="st rv">
-        <div class="no">3</div>
+        <div class="no"><span>STEP</span>03</div><div class="step-illustration" aria-hidden="true"><svg viewBox="0 0 220 170" focusable="false"><ellipse cx="110" cy="88" rx="91" ry="68" fill="#f1e8f6"/><ellipse cx="112" cy="151" rx="66" ry="7" fill="#d9c9e4" opacity=".45"/><g fill="none" stroke="#c6a35e" stroke-width="1.5"><path d="M32 48h14m-7-7v14M179 115h14m-7-7v14"/><circle cx="182" cy="41" r="4"/><path d="m48 123 4-8 4 8-4 8z"/></g><rect x="40" y="34" width="136" height="89" rx="9" fill="#fffdf8" stroke="#80619b" stroke-width="2.5"/><rect x="48" y="42" width="120" height="72" rx="4" fill="#b79acd"/><circle cx="105" cy="78" r="23" fill="#fff9ef"/><path d="m99 66 18 12-18 12z" fill="#9470b2"/><path d="M90 124v13m29-13v13M78 139h53" stroke="#c6a35e" stroke-width="3" stroke-linecap="round"/><rect x="146" y="110" width="44" height="39" rx="3" fill="#e8d5ad" stroke="#b89756" stroke-width="1.5"/><path d="M168 110v39m-23-25h46" stroke="#fff9eb" stroke-width="5"/><path d="M168 110c-30-1-22-24-9-13l9 13c30-1 22-24 9-13z" fill="#dbc1eb" stroke="#9876af" stroke-width="1.5"/></svg></div>
         <h4>動画・特典の案内を受け取る</h4>
         <p>登録直後に動画をお届けし、翌日に「魂の色診断」をLINEでご案内します。動画視聴後に課題を提出すると、ロードマップをLINEで受け取れます。</p>
       </div>
